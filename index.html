@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLEXY</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuBtn" class="icon-btn" type="button" onclick="toggleMenu()" aria-label="Menu">☰</button>
+      <a class="brand" href="#" onclick="resetHome(); return false;">
+        <img
+          id="brandLogo"
+          class="brand-logo"
+          src="https://i.postimg.cc/fLxWRXm5/IMG-7274.jpg"
+          alt="FLEXY Logo"
+          onerror="this.style.display='none'"
+        />
+        <span>FLEXY</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+  <div class="search-box">
+    <input
+      id="searchInput"
+      class="search-input"
+      type="search"
+      placeholder="Search movies, series, anime..."
+      oninput="handleSearch(this.value)"
+    />
+    <button
+      type="button"
+      id="searchBtn"
+      class="search-btn"
+      onclick="handleSearch(document.getElementById('searchInput').value)"
+      aria-label="Search"
+    >
+      🔍
+    </button>
+  </div>
+</div>
+
+    <div class="topbar-right">
+      <div id="langSwitch" class="lang-switch">
+        <button data-lang="en" type="button" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button data-lang="fr" type="button" class="lang-btn" onclick="setLanguage('fr')">FR</button>
+        <button data-lang="es" type="button" class="lang-btn" onclick="setLanguage('es')">ES</button>
+        <button data-lang="ar" type="button" class="lang-btn" onclick="setLanguage('ar')">AR</button>
+      </div>
+
+            <button id="authTriggerBtn" type="button" class="user-pill hidden" onclick="openAuthModal('signin')">
+        <span id="userAvatar" class="avatar"></span>
+        <span class="user-info">
+          <span id="userLabel" class="user-name"></span>
+          <span id="userEmailLabel" class="user-email"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="backdrop hidden" onclick="closeMenu()"></div>
+  <aside id="sideDrawer" class="drawer hidden">
+    <div class="drawer-head">
+      <strong id="drawerTitle">Navigation</strong>
+      <button class="icon-btn" type="button" onclick="closeMenu()">✕</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <button class="nav-item" type="button" onclick="selectCategory('all'); closeMenu();" data-i18n="navAll">All Titles</button>
+      <button class="nav-item" type="button" onclick="selectCategory('movie'); closeMenu();" data-i18n="navMovie">Movies</button>
+      <button class="nav-item" type="button" onclick="selectCategory('series'); closeMenu();" data-i18n="navSeries">Series</button>
+      <button class="nav-item" type="button" onclick="selectCategory('anime'); closeMenu();" data-i18n="navAnime">Anime</button>
+    </nav>
+
+    <div class="drawer-footer">
+      <div class="drawer-divider"></div>
+      <div class="drawer-auth-row">
+        <button id="drawerSignInBtn" type="button" class="drawer-auth-btn" onclick="openAuthModal('signin'); closeMenu();" data-i18n="signInBtn">Sign In</button>
+        <button id="drawerSignUpBtn" type="button" class="drawer-auth-btn" onclick="openAuthModal('signup'); closeMenu();" data-i18n="signUpBtn">Sign Up</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="heroTitle">Unlimited Movies, Series &amp; Anime</h1>
+      <p id="heroSubtitle">Stream trending picks, filter by category, and jump straight into playback.</p>
+      <div id="filterBar" class="filter-bar"></div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="section-head">
+        <h2 id="sectionHeading">Trending Now</h2>
+        <span id="catalogCount" class="count-badge">0 titles</span>
+      </div>
+      <div id="mediaGrid" class="media-grid"></div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden" onclick="closeAuthOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In</h3>
+        <button class="icon-btn" type="button" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabSignIn" type="button" class="auth-tab active" onclick="switchAuthMode('signin')">Sign In</button>
+        <button id="tabSignUp" type="button" class="auth-tab" onclick="switchAuthMode('signup')">Sign Up</button>
+      </div>
+
+            <form id="authForm" class="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div id="signupFields" class="signup-fields hidden">
+          <label class="field">
+            <span id="firstNameLabel">First Name</span>
+            <input id="authFirstName" type="text" placeholder="First Name" />
+          </label>
+
+          <label class="field">
+            <span id="lastNameLabel">Last Name</span>
+            <input id="authLastName" type="text" placeholder="Last Name" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span id="emailLabel">Email</span>
+          <input id="authEmail" type="email" required placeholder="name@example.com" />
+        </label>
+
+        <div id="passwordFields" class="password-fields hidden">
+          <label class="field">
+            <span id="passwordLabel">Password</span>
+            <input id="authPassword" type="password" minlength="6" placeholder="••••••••" />
+          </label>
+
+          <label id="confirmPasswordField" class="field hidden">
+            <span id="confirmPasswordLabel">Confirm Password</span>
+            <input id="authConfirmPassword" type="password" minlength="6" placeholder="••••••••" />
+          </label>
+        </div>
+
+        <div id="authError" class="error-text"></div>
+        <button id="authSubmitBtn" type="submit" class="primary-btn">Continue</button>
+      </form>
+
+      <div id="otpStep" class="otp-step hidden">
+        <p id="otpInfo" class="muted">Enter the verification code sent to:</p>
+        <div id="otpEmailDisplay" class="otp-email"></div>
+        <input id="otpInput" class="otp-input" type="text" maxlength="6" placeholder="123456" />
+        <div
+  id="resendBox"
+  class="resend-box"
+  role="button"
+  tabindex="0"
+  aria-disabled="true"
+  onclick="handleResendCode()"
+>
+  <span id="resendTimerText">Resend code in 02:00</span>
+</div>
+        <div class="otp-actions">
+          <button id="verifyOtpBtn" type="button" class="primary-btn" onclick="verifyOtpCode()">Verify</button>
+          <button id="backToFormBtn" type="button" class="secondary-btn" onclick="backToAuthForm()">Back</button>
+        </div>
+        <div id="otpError" class="error-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="playerModal" class="modal hidden" onclick="closePlayerOnBackdrop(event)">
+    <div class="modal-card player-card">
+      <div class="modal-head">
+        <h3 id="playerTitle">Title</h3>
+        <button class="icon-btn" type="button" onclick="closePlayer()">✕</button>
+      </div>
+
+      <div class="player-meta-row">
+        <span id="playerBadge" class="pill-tag">ANIME • MOVIE</span>
+        <span id="playerMeta" class="muted">Action • 2025</span>
+      </div>
+
+                  <div class="video-box">
+        <video id="videoPlayer" class="video-el" controls preload="metadata"></video>
+        <iframe
+          id="youtubePlayer"
+          class="video-frame hidden"
+          title="Video Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <div id="videoFallback" class="video-fallback hidden"></div>
+      </div>
+
+      <p id="playerDesc" class="player-desc"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
